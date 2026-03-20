@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - SportZone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/home}">Sport<span>Zone</span></a>
+            
+            <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/home}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" th:href="@{/products}">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/about}">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <span class="text-light me-3 d-none d-lg-block">Hello, <strong th:text="${username != null ? username : 'Athlete'}">Athlete</strong></span>
+                    <a th:href="@{/logout}" class="btn btn-outline-danger btn-sm"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Categories Section -->
+    <section class="container section-padding fade-in">
+        <div class="section-title">
+            <h2>Shop By <span>Category</span></h2>
+            <p class="text-muted">Explore our extensive collection of premium gear tailored for your specific sport</p>
+        </div>
+        
+        <div class="row g-4 justify-content-center">
+            <!-- Football Gear -->
+            <div class="col-lg-4 col-md-6">
+                <a th:href="@{/product-list}" class="text-decoration-none">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=80" alt="Football Gear">
+                        <div class="category-overlay">
+                            <h3 class="brand-font">Football Gear</h3>
+                            <p class="text-light mt-2 mb-0 opacity-75"><i class="fas fa-arrow-right me-2"></i>View Collection</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- Cricket Gear -->
+            <div class="col-lg-4 col-md-6">
+                <a th:href="@{/product-list}" class="text-decoration-none">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=800&q=80" alt="Cricket Gear">
+                        <div class="category-overlay">
+                            <h3 class="brand-font">Cricket Gear</h3>
+                            <p class="text-light mt-2 mb-0 opacity-75"><i class="fas fa-arrow-right me-2"></i>View Collection</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- Basketball Gear -->
+            <div class="col-lg-4 col-md-6">
+                <a th:href="@{/product-list}" class="text-decoration-none">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1627627256672-027a4613d028?auto=format&fit=crop&w=800&q=80" alt="Basketball Gear">
+                        <div class="category-overlay">
+                            <h3 class="brand-font">Basketball Gear</h3>
+                            <p class="text-light mt-2 mb-0 opacity-75"><i class="fas fa-arrow-right me-2"></i>View Collection</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- Tennis Equipment -->
+            <div class="col-lg-4 col-md-6">
+                <a th:href="@{/product-list}" class="text-decoration-none">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?auto=format&fit=crop&w=800&q=80" alt="Tennis Equipment">
+                        <div class="category-overlay">
+                            <h3 class="brand-font">Tennis Equipment</h3>
+                            <p class="text-light mt-2 mb-0 opacity-75"><i class="fas fa-arrow-right me-2"></i>View Collection</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- Sports Shoes -->
+            <div class="col-lg-4 col-md-6">
+                <a th:href="@{/product-list}" class="text-decoration-none">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="Sports Shoes">
+                        <div class="category-overlay">
+                            <h3 class="brand-font">Sports Shoes</h3>
+                            <p class="text-light mt-2 mb-0 opacity-75"><i class="fas fa-arrow-right me-2"></i>View Collection</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Summary -->
+    <footer class="mt-5 border-top border-secondary py-4" id="contact">
+        <div class="container text-center">
+            <h4 class="brand-font text-light mb-3">Sport<span class="text-primary" style="color:var(--accent-orange)!important">Zone</span></h4>
+            <p class="text-muted small mb-0">&copy; 2026 SportZone. Elevating performance.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>

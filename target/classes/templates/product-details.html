@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - SportZone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/home}">Sport<span>Zone</span></a>
+            
+            <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/home}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" th:href="@{/products}">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/about}">About Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Breadcrumbs -->
+    <div class="bg-dark py-3 border-bottom border-secondary mb-5">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a th:href="@{/home}" class="text-muted text-decoration-none">Home</a></li>
+                    <li class="breadcrumb-item"><a th:href="@{/products}" class="text-muted text-decoration-none">Footwear</a></li>
+                    <li class="breadcrumb-item active text-light" aria-current="page">Elite Football Cleats</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Product Details Section -->
+    <section class="container pb-5 fade-in">
+        <div class="row g-5">
+            <!-- Left Side: Image Gallery -->
+            <div class="col-lg-6">
+                <div class="product-gallery mb-3">
+                    <img src="https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=1000&q=80" alt="Main Product Image" class="img-fluid" id="main-product-img">
+                </div>
+                <!-- Thumbnail Strip -->
+                <div class="row g-2">
+                    <div class="col-3">
+                        <img src="https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=300&q=80" class="img-fluid rounded border border-warning" alt="Thumb 1" style="cursor: pointer;">
+                    </div>
+                    <div class="col-3">
+                        <img src="https://images.unsplash.com/photo-1628198758851-9e73fcb59ba2?auto=format&fit=crop&w=300&q=80" class="img-fluid rounded border border-secondary" alt="Thumb 2" style="cursor: pointer;">
+                    </div>
+                    <div class="col-3">
+                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=300&q=80" class="img-fluid rounded border border-secondary" alt="Thumb 3" style="cursor: pointer;">
+                    </div>
+                    <div class="col-3">
+                        <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=300&q=80" class="img-fluid rounded border border-secondary" alt="Thumb 4" style="cursor: pointer;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Product Info -->
+            <div class="col-lg-6 product-info">
+                <div class="d-flex align-items-center mb-2">
+                    <span class="badge bg-danger me-2"><i class="fas fa-fire me-1"></i> Bestseller</span>
+                    <div class="rating-stars mb-0">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        <span class="text-muted ms-1 text-light">(428 Reviews)</span>
+                    </div>
+                </div>
+                
+                <h1 class="brand-font">Elite <span style="color:var(--accent-orange)">Football Cleats</span></h1>
+                <div class="price">$149.99</div>
+                
+                <p class="text-muted lead fs-6 mb-4">
+                    Dominate the pitch with precision and speed. Engineered with ultra-lightweight carbon fiber plates and our proprietary grip-tech spikes, these cleats offer maximum traction and explosive acceleration in all weather conditions.
+                </p>
+                
+                <hr class="border-secondary mb-4">
+
+                <!-- Size Selection -->
+                <div class="size-selector mb-4">
+                    <h6 class="text-light text-uppercase fw-bold mb-3 d-flex justify-content-between">
+                        Select Size (US)
+                        <a href="#" class="text-muted text-decoration-underline" style="font-size: 0.8rem; font-weight: normal;">Size Guide</a>
+                    </h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-outline size-select-btn">8</button>
+                        <button class="btn btn-outline size-select-btn">8.5</button>
+                        <button class="btn btn-outline size-select-btn active">9</button>
+                        <button class="btn btn-outline size-select-btn">9.5</button>
+                        <button class="btn btn-outline size-select-btn">10</button>
+                        <button class="btn btn-outline size-select-btn" disabled style="opacity:0.3">10.5</button>
+                        <button class="btn btn-outline size-select-btn">11</button>
+                        <button class="btn btn-outline size-select-btn">12</button>
+                    </div>
+                </div>
+
+                <!-- Quantity and Buy -->
+                <div class="d-flex gx-3 mb-4 flex-wrap gap-3">
+                    <div class="qty-selector">
+                        <button type="button" id="btn-minus"><i class="fas fa-minus fs-6"></i></button>
+                        <input type="text" value="1" id="qty-input" readonly>
+                        <button type="button" id="btn-plus"><i class="fas fa-plus fs-6"></i></button>
+                    </div>
+                    <div class="flex-grow-1">
+                        <a th:href="@{/checkout}" class="btn btn-primary w-100 h-100 d-flex align-items-center justify-content-center fs-5 shadow">
+                            <i class="fas fa-bolt me-2"></i> Buy Now
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Product features list -->
+                <ul class="list-unstyled text-muted mt-4 border border-secondary p-3 rounded" style="background: rgba(255,255,255,0.02);">
+                    <li class="mb-2"><i class="fas fa-check text-primary me-2" style="color:var(--accent-orange)!important"></i> Free standard shipping on orders over $50</li>
+                    <li class="mb-2"><i class="fas fa-check text-primary me-2" style="color:var(--accent-orange)!important"></i> 30-day return policy</li>
+                    <li><i class="fas fa-check text-primary me-2" style="color:var(--accent-orange)!important"></i> 1-year performance warranty</li>
+                </ul>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Summary -->
+    <footer class="mt-5 border-top border-secondary py-4">
+        <div class="container text-center">
+            <h4 class="brand-font text-light mb-3">Sport<span class="text-primary" style="color:var(--accent-orange)!important">Zone</span></h4>
+            <p class="text-muted small mb-0">&copy; 2026 SportZone. Built for Athletes.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>
